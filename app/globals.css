@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #030b18;
+  --color-navy-900: #071426;
+  --color-navy-850: #0a1a30;
+  --color-navy-800: #0d1f3a;
+  --color-navy-700: #14294a;
+  --color-navy-600: #1d3660;
+  --color-gold: #e8b65c;
+  --color-gold-light: #f5d18a;
+  --color-gold-deep: #b98a3e;
+  --color-mist: #a7b0bf;
+  --color-mist-2: #7d889b;
+  --color-success: #4fc79a;
+  --color-danger: #f07a7a;
+
+  --font-display: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1.25rem;
+  --shadow-gold: 0 10px 30px -10px rgb(232 182 92 / 0.45);
+  --shadow-card: 0 30px 60px -30px rgb(0 0 0 / 0.7);
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-shine: shine 6s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotateX(var(--rx, 8deg)) rotateY(var(--ry, -16deg)) rotateZ(var(--rz, -9deg)); }
+    50% { transform: translateY(-12px) rotateX(var(--rx, 8deg)) rotateY(var(--ry, -16deg)) rotateZ(var(--rz, -9deg)); }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes shine {
+    0%, 60% { transform: translateX(-120%) skewX(-20deg); }
+    100% { transform: translateX(220%) skewX(-20deg); }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-navy-950 font-sans text-white antialiased;
+    background-image: radial-gradient(1200px 600px at 80% -10%, rgb(29 54 96 / 0.55), transparent 60%),
+      radial-gradient(900px 500px at -10% 10%, rgb(20 41 74 / 0.6), transparent 60%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, h4 { @apply font-display tracking-tight; }
+  ::selection { background: rgb(232 182 92 / 0.35); }
+  :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; border-radius: 6px; }
+  input, select, textarea, button { font: inherit; }
+}
+
+@utility container-x { @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8; }
+@utility eyebrow {
+  @apply inline-flex items-center gap-3 text-[13px] font-semibold uppercase tracking-[0.18em] text-gold;
+  &::before { content: ""; @apply h-px w-8 bg-gold; }
+}
+@utility section { @apply py-20 sm:py-28; }
+@utility h-section { @apply font-display text-3xl font-bold leading-[1.1] sm:text-[44px]; }
+@utility lead { @apply text-[17px] leading-relaxed text-mist; }
+@utility text-gold-grad { background: linear-gradient(100deg, #f5d18a 0%, #e8b65c 45%, #c99540 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+@utility btn { @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 py-3 text-[15px] font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-60; }
+@utility btn-sm { @apply px-4 py-2 text-[13.5px]; }
+@utility btn-lg { @apply px-8 py-4 text-base; }
+@utility btn-gold {
+  @apply btn text-navy-950;
+  background: linear-gradient(180deg, #f5d18a 0%, #e8b65c 55%, #d7a24b 100%);
+  box-shadow: var(--shadow-gold), inset 0 1px 0 rgb(255 255 255 / 0.45);
+  &:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+}
+@utility btn-ghost { @apply btn border border-gold/45 text-white hover:border-gold hover:bg-gold/10; }
+@utility btn-quiet { @apply btn border border-white/10 bg-white/[0.04] text-white hover:bg-white/[0.08]; }
+@utility btn-danger { @apply btn border border-danger/40 text-danger hover:bg-danger/10; }
+
+@utility card { @apply rounded-[var(--radius-card)] border border-white/[0.07] bg-gradient-to-b from-navy-800/80 to-navy-900/80 shadow-[var(--shadow-card)] backdrop-blur; }
+@utility card-gold { @apply rounded-[var(--radius-card)] border border-gold/25 bg-gradient-to-br from-navy-800 via-navy-900 to-navy-950; }
+@utility chip { @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[13px] text-mist; }
+@utility chip-on { @apply border-gold/60 bg-gold/15 text-gold-light; }
+@utility badge-demo { @apply inline-flex items-center rounded-full border border-dashed border-gold/60 bg-navy-950/80 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-gold-light; }
+
+@utility label { @apply mb-1.5 block text-[13.5px] font-medium text-white/90; }
+@utility input { @apply w-full rounded-xl border border-white/10 bg-navy-950/60 px-4 py-3 text-[15px] text-white placeholder:text-mist-2 transition outline-none focus:border-gold/70 focus:ring-2 focus:ring-gold/20 aria-[invalid=true]:border-danger/70; }
+@utility field-error { @apply mt-1.5 text-[13px] text-danger; }
+@utility table {
+  @apply w-full text-left text-[14px];
+  & th { @apply border-b border-white/10 px-3 py-2.5 text-[12px] font-semibold uppercase tracking-wider text-mist; }
+  & td { @apply border-b border-white/[0.05] px-3 py-3 align-top; }
+}
+
+select.input {
+  appearance: none; padding-right: 2.5rem; background-repeat: no-repeat; background-position: right 14px center; background-size: 16px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23a7b0bf' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+select.input option { background: #0a1a30; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Leaflet theme tweaks */
+.leaflet-container { background: #0a1a30; font-family: var(--font-inter), system-ui, sans-serif; }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: #0d1f3a; color: #fff; border: 1px solid rgb(232 182 92 / 0.3); box-shadow: 0 20px 40px -10px rgb(0 0 0 / 0.7); }
+.leaflet-popup-content { margin: 14px 16px; }
+.leaflet-container a.leaflet-popup-close-button { color: #a7b0bf; }
+.leaflet-control-zoom a { background: #0d1f3a !important; color: #fff !important; border-color: rgb(255 255 255 / 0.1) !important; }
+.leaflet-control-attribution { background: rgb(3 11 24 / 0.75) !important; color: #7d889b !important; }
+.leaflet-control-attribution a { color: #a7b0bf !important; }
+.dark-tiles .leaflet-tile-pane { filter: brightness(0.62) invert(1) contrast(0.9) hue-rotate(195deg) saturate(0.35) brightness(0.95); }
+.edu-pin { background: none; border: none; }
