@@ -2,7 +2,7 @@
 
 EduCard is an Azerbaijani lifestyle savings platform: a **2 AZN membership card** with 10–15% discounts at partner cafés, restaurants, clothing stores, gyms, cinemas and entertainment venues. Businesses join for free. Members earn **1 AZN per successful referral**.
 
-**Stack:** Next.js 15 (App Router, server actions) · React 19 · TypeScript · Tailwind CSS 4 · PostgreSQL (Supabase-compatible) via `postgres` · Zod · Leaflet + OpenStreetMap · `qrcode`. The database layer, session auth and payment adapters follow the same proven patterns as the ZERLAY codebase.
+**Stack:** Next.js 15 (App Router, server actions) · React 19 · TypeScript · Tailwind CSS 4 · PostgreSQL (Supabase-compatible) via `postgres` · Zod · Leaflet + OpenStreetMap · `qrcode`.
 
 ## Quick start
 
@@ -79,5 +79,5 @@ Any Node host works (Vercel, Render, a VPS). Set the environment variables from 
 - **Legal.** `/privacy` and `/terms` are drafts and are marked as such on the page. Have them reviewed by a lawyer in Azerbaijan, and add the company details and the refund and payout terms.
 - **Referral payout terms.** Decide the payout method, minimum and timing, put them in the terms, then set `REFERRAL_PAYOUTS_ENABLED=true`.
 - **Contact details.** Set `NEXT_PUBLIC_CONTACT_EMAIL` and `NEXT_PUBLIC_INSTAGRAM_URL` (shown in the footer and on the contact page when set).
-- **Email (optional).** There is no transactional email yet, so there is no password-reset email. Members who forget their password contact support. Adding Resend (as in ZERLAY) is the natural next step.
-- **Languages.** The site is in English. Azerbaijani and Russian versions are a recommended next step (`next-intl`, as in ZERLAY).
+- **Email (optional).** There is no transactional email yet, so there is no password-reset email. Members who forget their password contact support. Adding a transactional email service (e.g. Resend) is the natural next step.
+- **Languages.** The site is in English. Azerbaijani and Russian versions are a recommended next step (e.g. with `next-intl`).
